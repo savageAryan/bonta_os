@@ -5,13 +5,45 @@ body{
 .window{
     position: absolute;
     left: 50%;
-    background: white;
+    overflow:hidden;
+    border-radius: 20px;
+    background: rgba(70, 60, 160, 0.637);
+    border: 1px rgb(96, 104, 216) solid;
     height: 600px;
     width: 800px;
 }
 .window:hover{
-    border: 1px brown solid;
+    
 }
 .window:active{
-    border: 1px red solid;
+    
+}
+#window-bar{
+    background: rgba(17, 15, 114, 0.877);
+    border-bottom: 1px rgb(9, 9, 148) solid;
+    height: 20px;
+}
+#window-bar button{
+    position: relative;
+    right: 0;
+    height: 100%;
+    width: 20px;
+}
+#window-bar button{
+    
+}
+#taskbar{
+    position: absolute;
+    display: flex;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    height: 50px;
+    background: rgba(40, 31, 70, 0.541);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border: 1px rgba(193, 179, 255, 0.233) solid;
+    border-bottom: none;
+    min-width: 300px;
+    max-width: max-content;
 }
