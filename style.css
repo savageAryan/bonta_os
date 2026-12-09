@@ -18,19 +18,29 @@ body{
 .window:active{
     
 }
-#window-bar{
+.window-bar{
+    display: flex;
     background: rgba(17, 15, 114, 0.877);
     border-bottom: 1px rgb(9, 9, 148) solid;
     height: 20px;
 }
-#window-bar button{
+.window-bar button{
     position: relative;
-    right: 0;
+    display: grid;
+    margin: 0;
+    border: none;
+    background: none;
+    place-items: center;
+    
     height: 100%;
     width: 20px;
 }
-#window-bar button{
-    
+.window-bar button:hover .fa-xmark{
+    color: rgb(134, 134, 216);
+}
+.fa-xmark{
+    color: rgb(81, 74, 208);
+    align-items: center;
 }
 #taskbar{
     position: absolute;

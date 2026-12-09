@@ -1,5 +1,5 @@
 const os_window = document.querySelector(".window")
-const windowbar = document.getElementById("window-bar")
+const windowbar = document.querySelector(".window-bar")
 let offsety = 0
 let offsetx = 0
 let windowdrag = false
@@ -14,15 +14,25 @@ windowbar.addEventListener('mousemove',(e)=>{
     if(!windowdrag)return
     os_window.style.left = (e.clientX - offsetx) + "px"
     os_window.style.top = (e.clientY - offsety) + "px"
-    console.log("moving")
 })
 windowbar.addEventListener("mouseup",()=>{
     if(!windowdrag)return
-    console.log("up")
     windowdrag = false
 })
 windowbar.addEventListener("mouseleave",()=>{
     if(!windowdrag)return
     windowdrag = false
-    console.log("left")
+})
+
+const windowcross = document.querySelector(".windowcross")
+windowcross.addEventListener("click",()=>{
+    windowcross.closest(".window").remove()
+})
+const taskbaricon = document.querySelector(".taskbar-icons")
+console.log(taskbaricon)
+const wintemplate = document.getElementById("wintemplate")
+taskbaricon.addEventListener("click",()=>{
+    console.log("clic")
+    const clone_window = wintemplate.content.cloneNode(true)
+    document.body.appendChild(clone_window)
 })
