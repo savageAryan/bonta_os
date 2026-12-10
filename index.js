@@ -1,33 +1,46 @@
-const os_window = document.querySelector(".window")
 const windowbar = document.querySelector(".window-bar")
 let offsety = 0
 let offsetx = 0
+let activewin = null
 let windowdrag = false
-windowbar.addEventListener("mousedown",(e)=>{
+document.addEventListener("mousedown",(e)=>{
+    const bar = e.target.closest(".window-bar")
+    if(!bar)return
     console.log("mouse")
     windowdrag = true
-    offsetx = e.clientX - os_window.offsetLeft
-    offsety = e.clientY - os_window.offsetTop
+    activewin = bar.closest(".window")
+    offsetx = e.clientX - activewin.offsetLeft
+    offsety = e.clientY - activewin.offsetTop
 })
-windowbar.addEventListener('mousemove',(e)=>{
+document.addEventListener('mousemove',(e)=>{
     
     if(!windowdrag)return
-    os_window.style.left = (e.clientX - offsetx) + "px"
-    os_window.style.top = (e.clientY - offsety) + "px"
+    if(!activewin)return
+    
+    activewin.style.left = (e.clientX - offsetx) + "px"
+    activewin.style.top = (e.clientY - offsety) + "px"
 })
-windowbar.addEventListener("mouseup",()=>{
+document.addEventListener("mouseup",()=>{
     if(!windowdrag)return
+    activewin = null
     windowdrag = false
 })
-windowbar.addEventListener("mouseleave",()=>{
+document.addEventListener("mouseleave",()=>{
     if(!windowdrag)return
+    activewin = null
     windowdrag = false
 })
 
 const windowcross = document.querySelector(".windowcross")
-windowcross.addEventListener("click",()=>{
-    windowcross.closest(".window").remove()
+document.addEventListener("click",(e)=>{
+   const cross = e.target.closest(".windowcross")
+   if(cross){
+        cross.closest(".window").remove()
+        return
+   }
+   
 })
+
 const taskbaricon = document.querySelector(".taskbar-icons")
 console.log(taskbaricon)
 const wintemplate = document.getElementById("wintemplate")

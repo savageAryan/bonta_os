@@ -35,6 +35,9 @@ body{
     height: 100%;
     width: 20px;
 }
+.window-bar:active{
+    
+}
 .window-bar button:hover .fa-xmark{
     color: rgb(134, 134, 216);
 }
