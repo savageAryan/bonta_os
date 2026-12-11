@@ -1,11 +1,16 @@
 body{
     background: rgb(1, 9, 55);
+    background-image: url();
+    background-repeat: none;
+    background-attachment: fixed;
     overflow: hidden;
 }
 .window{
     position: absolute;
     left: 50%;
     overflow:hidden;
+    display: flex;
+    flex-direction: column;
     border-radius: 20px;
     background: rgba(70, 60, 160, 0.637);
     border: 1px rgb(96, 104, 216) solid;
@@ -48,15 +53,40 @@ body{
 #taskbar{
     position: absolute;
     display: flex;
+    flex-direction: column;
     left: 50%;
     bottom: 0;
+    user-select: none;
     translate: -50% 0;
+    z-index: 999;
     height: 50px;
-    background: rgba(40, 31, 70, 0.541);
+    background: rgb(51, 39, 92);
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     border: 1px rgba(193, 179, 255, 0.233) solid;
     border-bottom: none;
     min-width: 300px;
+    overflow: hidden;
     max-width: max-content;
+}
+.taskbar-icons{ 
+    
+    max-width: 50px;
+    min-width: 50px;
+    border: 1px red solid;
+    padding: 5px;
+}
+.taskbar-icons img{
+    width: 100%;
+}
+#textarea{
+    position: absolute;
+    min-height: max-content;
+    flex: 1;
+    background: transparent;
+    padding: 20px;
+}
+#notepad div{
+    border: 1px red solid;
+    padding: 10px;
 }
