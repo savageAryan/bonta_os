@@ -8,14 +8,19 @@ body{
 .window{
     position: absolute;
     left: 50%;
+    translate: -50% ;
     overflow:hidden;
     display: flex;
     flex-direction: column;
     border-radius: 20px;
-    background: rgba(70, 60, 160, 0.637);
+    background: rgb(70, 60, 160);
     border: 1px rgb(96, 104, 216) solid;
     height: 600px;
     width: 800px;
+}
+.win-content{
+    border: 1px black solid;
+    padding: 10px;
 }
 .window:hover{
     
@@ -26,13 +31,13 @@ body{
 .window-bar{
     display: flex;
     background: rgba(17, 15, 114, 0.877);
+    flex-direction: row;
     border-bottom: 1px rgb(9, 9, 148) solid;
     height: 20px;
 }
 .window-bar button{
     position: relative;
     display: grid;
-    margin: 0;
     border: none;
     background: none;
     place-items: center;
@@ -45,6 +50,16 @@ body{
 }
 .window-bar button:hover .fa-xmark{
     color: rgb(134, 134, 216);
+}
+.window-bar h1{
+    align-self: center;
+    margin: 0;
+    position: relative;
+    left: 20px;
+    font-family: 'Aldrich';
+    user-select: none;
+    color: rgb(231, 231, 231);
+    font-size: 15px;
 }
 .fa-xmark{
     color: rgb(81, 74, 208);
@@ -70,7 +85,6 @@ body{
     max-width: max-content;
 }
 .taskbar-icons{ 
-    
     max-width: 50px;
     min-width: 50px;
     border: 1px red solid;
@@ -83,10 +97,22 @@ body{
     position: absolute;
     min-height: max-content;
     flex: 1;
-    background: transparent;
-    padding: 20px;
+    height: 100%;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    user-select: none;
+    font-family: "Stalinist One";
+    color: white;
+    background: rgb(4, 19, 88);
+    font-size: 40px;
 }
 #notepad div{
     border: 1px red solid;
     padding: 10px;
+    
+}
+@font-face {
+    font-family: "name";
+    src: url();
 }

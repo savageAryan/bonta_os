@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Stalinist+One&display=swap" rel="stylesheet">
+
     <script
       src="https://kit.fontawesome.com/94d025525d.js"
       crossorigin="anonymous"
@@ -13,16 +15,17 @@
   <body>
     <div id="icon"></div>
     <template class="icon"></template>
-    <template id="notepad">
+    <template id="notepad" data-name="NOTEPAD">
       <div>
-        <textarea name="" id="textarea"></textarea>
+        <textarea name="" id="textarea">WRITE ANYTHING , CTRL + S TO SAVE</textarea>
       </div>
     </template>
     <template id="wintemplate">
       <div class="window">
         <div class="window-bar">
           <button class="windowcross"><i class="fa-solid fa-xmark"></i></button>
-        </div>
+          <h1>Name</h1>
+        </div>       
       </div>
     </template>
     <div id="taskbar">

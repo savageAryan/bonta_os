@@ -49,10 +49,9 @@ taskbaricon.addEventListener("click",()=>{
     const clone_window = wintemplate.content.cloneNode(true)
     const clone_notepad = notepadtem.content.cloneNode(true)
     const window = clone_window.querySelector(".window")
-
-    console.log(clone_notepad)
-    console.log(notepadtem)
-    notepad_window.appendChild(clone_notepad)
-    document.body.appendChild(notepad_window)
+    const window_name = clone_window.querySelector(".window-bar h1")
+    window_name.textcontent = clone_notepad.dataset.name
+    window.appendChild(clone_notepad)
+    document.body.appendChild(window)
     
 })
