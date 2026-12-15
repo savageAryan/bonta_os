@@ -68,7 +68,7 @@ body{
 #taskbar{
     position: absolute;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     left: 50%;
     bottom: 0;
     user-select: none;
@@ -80,18 +80,39 @@ body{
     border-top-right-radius: 20px;
     border: 1px rgba(193, 179, 255, 0.233) solid;
     border-bottom: none;
-    min-width: 300px;
+    min-width: min-content;
+    padding: 10px;
     overflow: hidden;
+    gap: 10px;
     max-width: max-content;
 }
 .taskbar-icons{ 
     max-width: 50px;
+    display: grid;
     min-width: 50px;
-    border: 1px red solid;
-    padding: 5px;
+    min-height: 100%;
+    border-radius: 50%;
+    place-items: center;
 }
-.taskbar-icons img{
-    width: 100%;
+.taskbar-icons:hover{
+    background: rgba(47, 7, 83, 0.863);
+    color: azure;
+    border: 1px rgba(58, 59, 112, 0.699) solid;
+    outline: 1px rgba(255, 255, 255, 0.829) solid;
+    outline-offset: 2px;
+}
+.taskbar-icons:active{
+    background: rgba(45, 3, 85, 0.664)
+}
+
+.taskbar-icons:hover .fa-pen-to-square{
+    translate: 0 -3px;
+    color: azure;
+
+}
+.taskbar-icons .fa-pen-to-square{
+    height: 50%;
+    width: 50%;
 }
 #textarea{
     position: absolute;

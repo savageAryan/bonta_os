@@ -42,15 +42,18 @@ document.addEventListener("click",(e)=>{
 })
 
 const taskbaricon = document.querySelector(".taskbar-icons")
-console.log(taskbaricon)
 const wintemplate = document.getElementById("wintemplate")
 const notepadtem = document.getElementById("notepad")
 taskbaricon.addEventListener("click",()=>{
     const clone_window = wintemplate.content.cloneNode(true)
+    
     const clone_notepad = notepadtem.content.cloneNode(true)
     const window = clone_window.querySelector(".window")
     const window_name = clone_window.querySelector(".window-bar h1")
-    window_name.textcontent = clone_notepad.dataset.name
+    window_name.textContent = taskbaricon.dataset.name
+    console.log(clone_window.querySelector(".window-bar h1"))
+    console.log(taskbaricon.dataset.name)
+    console.log(window_name)
     window.appendChild(clone_notepad)
     document.body.appendChild(window)
     
