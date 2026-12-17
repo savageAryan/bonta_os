@@ -38,7 +38,23 @@ document.addEventListener("click",(e)=>{
         cross.closest(".window").remove()
         return
    }
+   const savebutton =e.target.closest(".savebutton")
+   const loadbutton = e.target.closest(".loadbutton")
    
+   if(savebutton){
+        const savedtext = e.target.closest(".window").querySelector("notepad-textarea").value
+        localStorage.setItem("savedtext", savedtext)
+        
+   }
+   if(loadbutton){
+        const text = localStorage.getItem("savedtext")
+        const win = loadbutton.closest(".window")
+        if(text){
+            win.querySelector("notepad-textarea").value = text
+            console.log(text)
+            return
+        }
+   }
 })
 
 const taskbaricon = document.querySelector(".taskbar-icons")
@@ -56,5 +72,4 @@ taskbaricon.addEventListener("click",()=>{
     console.log(window_name)
     window.appendChild(clone_notepad)
     document.body.appendChild(window)
-    
 })

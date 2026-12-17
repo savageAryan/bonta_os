@@ -87,6 +87,7 @@ body{
     max-width: max-content;
 }
 .taskbar-icons{ 
+    transition: 0.2s ease-out;
     max-width: 50px;
     display: grid;
     min-width: 50px;
@@ -95,14 +96,15 @@ body{
     place-items: center;
 }
 .taskbar-icons:hover{
+    
     background: rgba(47, 7, 83, 0.863);
     color: azure;
-    border: 1px rgba(58, 59, 112, 0.699) solid;
     outline: 1px rgba(255, 255, 255, 0.829) solid;
     outline-offset: 2px;
 }
 .taskbar-icons:active{
-    background: rgba(45, 3, 85, 0.664)
+    outline-color: rgba(127, 195, 216, 0.582);
+    outline-offset: 1px;
 }
 
 .taskbar-icons:hover .fa-pen-to-square{
@@ -114,7 +116,7 @@ body{
     height: 50%;
     width: 50%;
 }
-#textarea{
+.notepad-textarea{
     position: absolute;
     min-height: max-content;
     flex: 1;
