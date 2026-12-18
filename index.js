@@ -1,17 +1,34 @@
 const windowbar = document.querySelector(".window-bar")
 let offsety = 0
 let offsetx = 0
+let zup = 10
 let activewin = null
+let focusedwin = null
 let windowdrag = false
 document.addEventListener("mousedown",(e)=>{
     const bar = e.target.closest(".window-bar")
-    if(!bar)return
-    console.log("mouse")
-    windowdrag = true
-    activewin = bar.closest(".window")
-    offsetx = e.clientX - activewin.offsetLeft
-    offsety = e.clientY - activewin.offsetTop
+    if(bar){
+        console.log("mouse")
+        windowdrag = true
+        activewin = bar.closest(".window")
+        focuswindow(activewin)
+        offsetx = e.clientX - activewin.offsetLeft
+        offsety = e.clientY - activewin.offsetTop
+        return
+    }
+    const topwin = e.target.closest(".window")
+    if(topwin){
+        focuswindow(topwin)
+        return
+    }
+    
 })
+function focuswindow(win){
+    if (!win)return
+    focusedwin = win
+    win.style.zIndex = ++zup
+    console.log("added at top")
+}
 document.addEventListener('mousemove',(e)=>{
     
     if(!windowdrag)return
@@ -30,7 +47,16 @@ document.addEventListener("mouseleave",()=>{
     activewin = null
     windowdrag = false
 })
-
+document.addEventListener("keydown",(e)=>{
+    if((e.ctrlKey|| e.metaKey)&& e.key.toLowerCase() === "s") {
+        e.preventDefault()
+        console.log("saved")
+        if(!focusedwin||!document.body.contains(focusedwin))return
+        if(!focusedwin.querySelector(".notepad-textarea"))return
+        const savetext = focusedwin.querySelector(".notepad-textarea").value
+        localStorage.setItem("savedtext", savetext)
+    }
+})
 const windowcross = document.querySelector(".windowcross")
 document.addEventListener("click",(e)=>{
    const cross = e.target.closest(".windowcross")
@@ -42,15 +68,15 @@ document.addEventListener("click",(e)=>{
    const loadbutton = e.target.closest(".loadbutton")
    
    if(savebutton){
-        const savedtext = e.target.closest(".window").querySelector("notepad-textarea").value
-        localStorage.setItem("savedtext", savedtext)
+        
+        
         
    }
    if(loadbutton){
         const text = localStorage.getItem("savedtext")
         const win = loadbutton.closest(".window")
         if(text){
-            win.querySelector("notepad-textarea").value = text
+            win.querySelector(".notepad-textarea").value = text
             console.log(text)
             return
         }
